@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+    content="JRM: Joint Reconstruction Model for Multiple Objects without Alignment. A 3D flow-matching generative model that implicitly aggregates unaligned observations for consistent object reconstruction.">
+  <meta name="keywords"
+    content="JRM, Joint Reconstruction, 3D Reconstruction, Object-Centric, Flow Matching, Generative Model, Scene Reconstruction">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>JRM: Joint Reconstruction Model for Multiple Objects without Alignment</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+      <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </a>
+    </div>
+    <div class="navbar-menu">
+      <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+        <a class="navbar-item" href="https://jrm.github.io" target="_blank">
+          <span class="icon"><i class="fas fa-home"></i></span>
+        </a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link">More Research</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="https://facebookresearch.github.io/ShapeR/" target="_blank">ShapeR</a>
+            <a class="navbar-item" href="https://3dlg-hcvc.github.io/diorama/" target="_blank">Diorama</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero / Title -->
+  <section class="hero">
+    <div class="hero-body hero-body-less-padding">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column is-full-width has-text-centered">
+
+            <h1 class="title is-1 publication-title">
+              <span class="jrm">JRM</span>: Joint Reconstruction Model for Multiple Objects without Alignment
+            </h1>
+
+            <div class="column is-full-width is-size-4">
+              <span class="publication-venue">CVPR 2026</span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://qiruiw.github.io/" target="_blank">Qirui Wu</a><sup>1,2,&dagger;</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://nihalsid.github.io/" target="_blank">Yawar Siddiqui</a><sup>1</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=P9l4zHIAAAAJ&hl=en" target="_blank">Duncan Frost</a><sup>1</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=RcD8_eAAAAAJ&hl=en" target="_blank">Samir Aroudj</a><sup>1</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=Ta4TDJoAAAAJ&hl=en" target="_blank">Armen Avetisyan</a><sup>1</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=MhowvPkAAAAJ&hl=en" target="_blank">Richard Newcombe</a><sup>1</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://angelxuanchang.github.io/" target="_blank">Angel X. Chang</a><sup>2</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://jakobengel.github.io/" target="_blank">Jakob Engel</a><sup>1</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://henryhj.github.io/" target="_blank">Henry Howard-Jenkins</a><sup>1</sup>
+              </span>
+            </div>
+
+            <div class="is-size-6 publication-authors">
+              <span class="author-block" style="font-size: 90%;"><sup>&dagger;</sup> <i>Work done during internship at Meta.</i></span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block institution"><sup>1</sup>Meta Reality Labs Research</span>
+              <span class="author-block institution"><sup>2</sup>Simon Fraser University</span>
+            </div>
+
+            <!-- Links -->
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="#" class="external-link button is-normal is-rounded is-link" target="_blank">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#" class="external-link button is-normal is-rounded is-link" target="_blank">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+                <!-- <span class="link-block">
+                  <a href="#" class="external-link button is-normal is-rounded is-link" target="_blank">
+                    <span class="icon"><i class="fa-brands fa-github"></i></span>
+                    <span>Code</span>
+                  </a>
+                </span> -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaser -->
+  <section class="section section-less-padding">
+    <div class="container is-max-desktop">
+      <div class="has-text-centered">
+        <img src="./static/images/teaser.png" alt="JRM Teaser" class="teaser-figure">
+      </div>
+      <div class="content has-text-justified figure-caption">
+        <p>We address the challenge of compositional scene reconstruction with objects re-observed across space and time.
+          We characterize this into three concrete cases: spatial repetition, temporal repetition, and articulation dynamics.
+          We propose the Joint Reconstruction Model (<span class="jrm">JRM</span>) to perform coupled reconstruction
+          of a group of objects, outperforming reconstruction of each individually.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abstract -->
+  <section class="section section-less-padding">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full-width">
+          <h2 class="title is-3 abstract">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Object-centric reconstruction seeks to recover the 3D structure of a scene through composition of
+              independent objects. While this independence can simplify modeling, it discards strong signals that could
+              improve reconstruction, notably repetition where the same object model is seen multiple times in a scene,
+              or across scans.
+            </p>
+            <p>
+              We propose the <b>Joint Reconstruction Model (<span class="jrm">JRM</span>)</b> to leverage repetition by framing object reconstruction as one of personalized generation: multiple
+              observations share a common subject that should be consistent for all observations, while still adhering
+              to the specific pose and state from each.
+            </p>
+            <p>
+              Prior methods in this direction rely on explicit matching and
+              rigid alignment across observations, making them sensitive to errors and difficult to extend to non-rigid
+              transformations. In contrast, <span class="jrm">JRM</span> is a 3D flow-matching generative model that
+              implicitly aggregates unaligned observations in its latent space, learning to produce consistent and
+              faithful reconstructions in a data-driven manner without explicit constraints. 
+            </p>
+            <p>
+              Evaluations on synthetic and
+              real-world data show that <span class="jrm">JRM</span>'s implicit aggregation removes the need for
+              explicit alignment, improves robustness to incorrect associations, and naturally handles non-rigid changes
+              such as articulation. Overall, <span class="jrm">JRM</span> outperforms both independent and
+              alignment-based baselines in reconstruction quality.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pipeline Comparison -->
+  <section class="section section-less-padding">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full-width">
+          <h2 class="title is-3 abstract">Pipeline Comparison</h2>
+          <div class="has-text-centered">
+            <img src="./static/images/pipeline_comparison.png" alt="Pipeline Comparison" class="section-figure" style="max-width: 65%; margin: 0 auto;">
+          </div>
+          <div class="content has-text-justified" style="margin-top: 1rem;">
+            <p>
+              <b>Comparison between different approaches to object-centric reconstruction.</b>
+              <span class="jrm">JRM</span> offers a relaxation of explicit alignment and registration techniques.
+              Objects are jointly reconstructed, allowing information flow between them, but without imposing hard
+              constraints on similarity.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method -->
+  <section class="section section-less-padding">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full-width">
+          <h2 class="title is-3 abstract">Method</h2>
+          <div class="has-text-centered">
+            <img src="./static/images/method.png" alt="JRM Method" class="section-figure">
+          </div>
+          <div class="content has-text-justified" style="margin-top: 1rem;">
+            <p>
+              <b>Overview of <span class="jrm">JRM</span>.</b> Given multiple observations of object instances,
+              <span class="jrm">JRM</span> implicitly aggregates them in its latent space using a 3D flow-matching
+              generative model. Without requiring explicit alignment or matching, the model learns to produce consistent
+              and faithful 3D reconstructions that respect the specific pose and state of each observation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Qualitative Results - Real -->
+  <section class="section section-less-padding">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full-width">
+          <h2 class="title is-3 abstract">Results on Real-World Image Sequences</h2>
+          <div class="has-text-centered">
+            <img src="./static/images/qualitative_real.png" class="section-figure"
+              alt="Qualitative comparisons on real-world data">
+          </div>
+
+          <div class="content has-text-justified" style="margin-top: 1rem;">
+            <p>
+              <b>Reconstruction results on real scenes, Replica and ScanNet++.</b>
+              <span class="jrm">JRM</span> achieves overall the best performance by only training on pairs of synthetic objects.
+            </p>
+          </div>
+          <div class="comparison-table-wrapper">
+            <table class="table is-fullwidth is-striped is-hoverable comparison-table">
+              <colgroup>
+                <col style="width: 15%;">
+                <col span="3" style="width: 14.16%;">
+                <col span="3" style="width: 14.16%;">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th style="border-bottom: none;"></th>
+                  <th colspan="3" style="text-align: center !important;">Replica</th>
+                  <th colspan="3" style="text-align: center !important;">ScanNet++</th>
+                </tr>
+                <tr>
+                  <th style="border-top: none;">Methods</th>
+                  <th>CD&darr;</th>
+                  <th>NC&uarr;</th>
+                  <th>F1&uarr;</th>
+                  <th>CD&darr;</th>
+                  <th>NC&uarr;</th>
+                  <th>F1&uarr;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>DP-Recon</td>
+                  <td>4.65</td>
+                  <td>74.87</td>
+                  <td>71.95</td>
+                  <td>5.53</td>
+                  <td>72.47</td>
+                  <td>65.98</td>
+                </tr>
+                <tr>
+                  <td>FM <sup><a href="https://facebookresearch.github.io/ShapeR/" target="_blank">[1]</a></sup></td>
+                  <td>3.74</td>
+                  <td><b>79.28</b></td>
+                  <td>79.21</td>
+                  <td>4.20</td>
+                  <td>78.60</td>
+                  <td>72.96</td>
+                </tr>
+                <tr class="ours-row">
+                  <td>JRM (Ours)</td>
+                  <td><b>3.21</b></td>
+                  <td style="font-weight: normal;">77.88</td>
+                  <td><b>81.78</b></td>
+                  <td><b>2.69</b></td>
+                  <td><b>79.41</b></td>
+                  <td><b>85.53</b></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results against Single-view Methods -->
+  <section class="section section-less-padding">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full-width">
+          <h2 class="title is-3 abstract">Results against Single-view Methods</h2>
+          <div class="has-text-centered">
+            <img src="./static/images/img2scene_comparison.png" class="section-figure"
+              alt="Comparisons against single-view methods">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">BibTeX</h2>
+      <pre><code>@inproceedings{wu2026jrm,
+  title={JRM: Joint Reconstruction Model for Multiple Objects without Alignment},
+  author={Wu, Qirui and Siddiqui, Yawar and Frost, Duncan and Aroudj, Samir and Avetisyan, Armen and Newcombe, Richard and Chang, Angel X. and Engel, Jakob and Howard-Jenkins, Henry},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year={2026}
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="content has-text-centered">
+        <a class="icon-link" href="#" target="_blank">
+          <i class="fas fa-file-pdf"></i>
+        </a>
+        <a class="icon-link" href="#" target="_blank">
+          <i class="fa-brands fa-github"></i>
+        </a>
+      </div>
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This website is licensed under a <a href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+              We thank <a href="https://github.com/nerfies/nerfies.github.io" target="_blank">Nerfies</a> for the
+              template.
+              <!-- , and the interactive visualizer is adapted from <a href="https://andreeadogaru.github.io/Gen3DSR/" target="_blank">Gen3DSR</a>. -->
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
